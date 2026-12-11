@@ -2,6 +2,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   --primary: #fff;
   --secondary: #050840;
@@ -17,9 +18,11 @@ body {
   font-size: 1rem;
   background: var(--secondary);
 }
+
 h1, h2, p, a {
   color: var(--primary)
 }
+
 li {
   font-size: 2em;
   display: inline-block;
@@ -42,6 +45,16 @@ li {
 
 
 /* UI Event Classes */
+a[href="#frontend"] {
+  transition: .5s;
+  position: relative;
+  z-index: 10;
+
+  &.is-groter {
+    scale: 2;
+  }
+}
+
 
 /* Jump animation on the Design link */
 a[href="#design"] {
@@ -49,13 +62,13 @@ a[href="#design"] {
   background: var(--highlight-secondary);
   color: var(--secondary);
   border-color: var(--secondary);
-}
 
-.jump {
-  animation-name: jump;
-  animation-timing-function: cubic-bezier(0.28, 0.84, 0.42, 1);
-  animation-duration: 1.2s;
-  animation-iteration-count: 1;
+  &.jump {
+    animation-name: jump;
+    animation-timing-function: cubic-bezier(0.28, 0.84, 0.42, 1);
+    animation-duration: 1.2s;
+    animation-iteration-count: 1;
+  }
 }
 
 @keyframes jump {
@@ -83,4 +96,44 @@ a[href="#design"] {
 }
 
 
-/* Hieronder komen jouw animaties en stijlen */
+a[href="#and"] {
+  transition: .5s;
+  position: relative;
+  z-index: 10;
+
+  &.is-verplaatst {
+    translate: 2em 2em;
+  }
+}
+
+
+a[href="#development"] {
+  transition: .5s;
+  position: relative;
+  z-index: 10;
+
+  &.is-shaking {
+    animation-name: shake;
+    animation-duration: .2s;
+    animation-iteration-count: 50;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes shake {
+  10%, 90% {
+    translate: -3px;
+  }
+  
+  20%, 80% {
+    translate: 5px;
+  }
+
+  30%, 50%, 70% {
+    translate: -6px;
+  }
+
+  40%, 60% {
+    translate: 6px;
+  }
+}
